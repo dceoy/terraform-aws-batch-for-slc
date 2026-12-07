@@ -30,7 +30,7 @@ jobs:
       submit-dependencies: true
       snapshot-correlator: terraform-source
       search-path: .
-      terraform-version: latest
+      terraform-version: 1.17.2
       terragrunt-version: latest
   terraform-lock-files-upgrade:
     if: github.event_name == 'workflow_dispatch' && inputs.workflow == 'upgrade'
@@ -41,7 +41,7 @@ jobs:
     with:
       terragrunt-working-directories: envs/dev
       terraform-working-directories: modules
-      terraform-version: latest
+      terraform-version: 1.17.2
       terragrunt-version: latest
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
