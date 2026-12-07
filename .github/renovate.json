@@ -4,13 +4,18 @@
   "platformAutomerge": false,
   "ignoreTests": false,
   "minimumReleaseAge": "1 day",
-  "lockFileMaintenance": {"enabled": true},
+  "lockFileMaintenance": {"enabled": false},
   "packageRules": [
     {
       "description": "Automatically merge minor and patch-level updates",
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true,
       "automergeType": "pr"
+    },
+    {
+      "description": "Hold HashiCorp provider updates: HashiCorp release signing credentials were stolen on 2026-12-05 (Aikido disclosure). Do not adopt provider releases published after the incident until HashiCorp confirms credential rotation and remediation.",
+      "matchManagers": ["terraform"],
+      "enabled": false
     }
   ]
 }
